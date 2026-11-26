@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Hanken_Grotesk, Instrument_Serif } from "next/font/google";
 import { site } from "@/content/site";
 import "./globals.css";
+import OjdznCredit from "../components/OjdznCredit";
 
 const hanken = Hanken_Grotesk({
   variable: "--font-hanken",
@@ -57,7 +58,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${hanken.variable} ${instrument.variable} antialiased`}
     >
-      <body className="min-h-full">{children}</body>
+      <body className="min-h-full">{children}
+        <OjdznCredit from="shadraw" />
+      </body>
     </html>
   );
 }
